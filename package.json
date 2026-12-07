@@ -1,0 +1,16 @@
+{
+  "name": "colourtex-hr-apk",
+  "version": "1.0.0",
+  "description": "Colour tex. Staff Attendance, Advance & Salary Android APK Builder",
+  "scripts": {
+    "prepare:web": "mkdir -p www && cp index.html www/index.html",
+    "init:android": "npm run prepare:web && npx cap add android && npx cap copy android",
+    "sync:android": "npm run prepare:web && npx cap copy android && npx cap sync android",
+    "build:apk": "npm run sync:android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  }
+}

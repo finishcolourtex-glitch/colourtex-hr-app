@@ -1,0 +1,11 @@
+{
+  "appId": "com.colourtex.dom12.payroll",
+  "appName": "ColourTex HR",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
