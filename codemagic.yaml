@@ -1,4 +1,4 @@
-{
+
 "workflows": {
 "ios-capacitor-build": {
 "name": "ColourTex HR iOS Build",
@@ -15,12 +15,12 @@
 "scripts": [
 {
 "name": "Build ColourTex HR iOS and Package Unsigned IPA",
-"script": "set -e && mkdir -p www && (cp attendance_payroll.html www/index.html 2>/dev/null || cp index.html www/index.html) && npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7 && ([ -d ios ] || npx cap add ios) && npx cap copy ios && npx cap sync ios && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination generic/platform=iOS -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM= build && APP_PATH=$(find build/ios/Build/Products/Release-iphoneos -name '.app' -maxdepth 2 \vert{} head -n 1) && test -n "$APP_PATH" && mkdir -p build/ipa/Payload && cp -R "$APP_PATH" build/ipa/Payload/ && (cd build/ipa && zip -r ColourTex-HR-unsigned.ipa Payload)"
+"script": "set -e && mkdir -p www && (cp attendance_payroll.html www/index.html 2>/dev/null || cp index.html www/index.html) && npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7 && ([ -d ios ] || npx cap add ios) && npx cap copy ios && npx cap sync ios && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination generic/platform=iOS -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM= build && mkdir -p build/ipa/Payload && cp -R build/ios/Build/Products/Release-iphoneos/App.app build/ipa/Payload/ && (cd build/ipa && zip -r ColourTex-HR-unsigned.ipa Payload)"
 }
 ],
 "artifacts": [
 "build/ipa/.ipa",
-"build/ios/Build/Products/Release-iphoneos/*.app"
+"build/ios/Build/Products/Release-iphoneos/.app"
 ]
 }
 }
