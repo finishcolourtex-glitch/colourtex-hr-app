@@ -12,7 +12,7 @@ xcode: latest
 scripts:
 - name: Prepare web assets and sync Capacitor iOS
 script: |
-mkdir -p www
+ mkdir -p www
 if [ -f "attendance_payroll.html" ]; then
 cp attendance_payroll.html www/index.html
 elif [ -f "index.html" ]; then
